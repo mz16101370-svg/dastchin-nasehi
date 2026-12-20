@@ -1,3 +1,4 @@
+
 name: Build Dastchin Nasehi APK
 
 on:
@@ -17,10 +18,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      
-        with:- name: Setup Android SDK
-  run: echo "y" | sdkmanager --licenses
-
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
           distribution: temurin
           java-version: '17'
 
@@ -29,11 +29,13 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Setup Android SDK
+      - name: Install Android SDK
         uses: android-actions/setup-android@v3
 
       - name: Install SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          sdkmanager --sdk_root="$ANDROID_HOME" --licenses
+          sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build APK
         run: |
