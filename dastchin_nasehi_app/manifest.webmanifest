@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "کاتالوگ دستچین ناصحی",
+  "short_name": "دستچین ناصحی",
+  "description": "ویترین آفلاین محصولات دستچین ناصحی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f2e7",
+  "theme_color": "#244b37",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
